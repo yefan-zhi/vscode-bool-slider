@@ -1,0 +1,154 @@
+{
+  "name": "bool-slider",
+  "displayName": "Bool Slider",
+  "description": "Show true/false (or any word pair you choose) as an iPhone-style switch in the editor. Click to flip.",
+  "version": "0.3.1",
+  "publisher": "YefanZhi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yefan-zhi/vscode-bool-slider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yefan-zhi/vscode-bool-slider/issues"
+  },
+  "homepage": "https://github.com/yefan-zhi/vscode-bool-slider#readme",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "boolean",
+    "toggle",
+    "switch",
+    "true false",
+    "flip"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "boolSlider.manage",
+        "title": "Bool Slider: Manage Word Pairs"
+      },
+      {
+        "command": "boolSlider.toggleRaw",
+        "title": "Bool Slider: Show/Hide Switches (show raw text)"
+      }
+    ],
+    "configuration": {
+      "title": "Bool Slider",
+      "properties": {
+        "boolSlider.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show switches."
+        },
+        "boolSlider.pairs": {
+          "type": "array",
+          "default": [
+            {
+              "off": "false",
+              "on": "true"
+            },
+            {
+              "off": "False",
+              "on": "True"
+            }
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "off": {
+                "type": "string"
+              },
+              "on": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "off",
+              "on"
+            ]
+          },
+          "description": "Word pairs shown as switches. `off` is drawn as an off switch, `on` as an on switch; clicking swaps them."
+        },
+        "boolSlider.match": {
+          "type": "string",
+          "enum": [
+            "definition",
+            "value",
+            "anywhere"
+          ],
+          "default": "value",
+          "enumDescriptions": [
+            "Only a variable definition on its own line: `#let x = true`, `const x = false;`, `X = True`.",
+            "Any value: after = : ( , or a list's [ (e.g. `x = true`, `\"a\": false`, `f(true)`, `[true]`); not after `name[` (a Typst content block such as `#smallcaps[True]`).",
+            "Everywhere the whole word appears."
+          ],
+          "description": "Where words become switches (unless boolSlider.languageMatch says otherwise for the language). Matches after a comment marker are skipped."
+        },
+        "boolSlider.languageMatch": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "string",
+            "enum": [
+              "definition",
+              "value",
+              "anywhere"
+            ]
+          },
+          "description": "Matching mode per language id, overriding boolSlider.match, e.g. {\"typst\": \"definition\"}."
+        },
+        "boolSlider.languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "*"
+          ],
+          "description": "Language ids where switches are shown; * means all."
+        },
+        "boolSlider.excludeLanguages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "markdown",
+            "plaintext"
+          ],
+          "description": "Language ids where switches are never shown."
+        },
+        "boolSlider.width": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Switch width in characters."
+        },
+        "boolSlider.height": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.4,
+          "maximum": 2,
+          "description": "Switch height, in multiples of the font size (em)."
+        },
+        "boolSlider.saveOnToggle": {
+          "type": "boolean",
+          "default": false,
+          "description": "Save the file after each click."
+        }
+      }
+    }
+  }
+}

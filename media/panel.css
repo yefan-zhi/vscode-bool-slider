@@ -1,0 +1,21 @@
+body { font-family: var(--vscode-font-family); color: var(--vscode-foreground); padding: 0 24px 32px; max-width: 760px; }
+h1 { font-size: 1.6em; font-weight: 600; }
+h2 { font-size: 1.1em; font-weight: 600; margin-top: 28px; border-bottom: 1px solid var(--vscode-panel-border); padding-bottom: 4px; }
+.hint { color: var(--vscode-descriptionForeground); }
+.row { display: block; margin: 6px 0; }
+.field { display: block; margin: 10px 0; }
+.field input { margin-left: 6px; }
+table { border-collapse: collapse; margin-bottom: 8px; }
+td, th { padding: 3px 6px; text-align: left; font-weight: normal; color: var(--vscode-descriptionForeground); }
+input[type=text], input[type=number] {
+  background: var(--vscode-input-background); color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border, transparent); padding: 4px 6px; font-family: var(--vscode-editor-font-family);
+}
+input[type=text] { width: 14em; }
+input[type=number] { width: 5em; }
+.sw { width: 36px; height: 20px; vertical-align: middle; }
+button { background: var(--vscode-button-background); color: var(--vscode-button-foreground); border: none; padding: 5px 12px; cursor: pointer; margin-right: 6px; }
+button:hover { background: var(--vscode-button-hoverBackground); }
+button.secondary { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); }
+button.secondary:hover { background: var(--vscode-button-secondaryHoverBackground); }
+.actions { margin-top: 28px; }
