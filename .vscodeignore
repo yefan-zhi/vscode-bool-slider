@@ -2,3 +2,4 @@ test/**
 *.vsix
 .DS_Store
 media/icon.svg
+.gitignore
